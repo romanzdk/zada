@@ -1,88 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Health-tech calming design system - sage green, soft grays, clean whites */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core palette - warm whites and grays */
+    --background: 60 10% 98%;
+    --foreground: 210 15% 15%;
 
+    /* Card surfaces */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 210 15% 15%;
 
+    /* Popover */
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 210 15% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary - Sage green (calming, health-focused) */
+    --primary: 142 35% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 35% 92%;
+    --primary-hover: 142 40% 38%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary - Soft warm gray */
+    --secondary: 45 15% 95%;
+    --secondary-foreground: 210 15% 25%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted surfaces */
+    --muted: 45 10% 94%;
+    --muted-foreground: 210 10% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent - Soft teal for variety */
+    --accent: 175 35% 90%;
+    --accent-foreground: 175 50% 25%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Status colors */
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* UI elements */
+    --border: 45 20% 88%;
+    --input: 45 20% 90%;
+    --ring: 142 35% 45%;
 
-    --radius: 0.5rem;
+    --radius: 1rem;
 
+    /* Routine card colors */
+    --routine-office: 142 35% 45%;
+    --routine-office-bg: 142 35% 96%;
+    --routine-5min: 200 65% 50%;
+    --routine-5min-bg: 200 65% 95%;
+    --routine-15min: 280 45% 55%;
+    --routine-15min-bg: 280 45% 96%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(210 15% 15% / 0.04);
+    --shadow-md: 0 4px 6px -1px hsl(210 15% 15% / 0.06), 0 2px 4px -1px hsl(210 15% 15% / 0.04);
+    --shadow-lg: 0 10px 15px -3px hsl(210 15% 15% / 0.08), 0 4px 6px -2px hsl(210 15% 15% / 0.04);
+    --shadow-card: 0 4px 20px -4px hsl(210 15% 15% / 0.1);
+
+    /* Sidebar (keeping defaults) */
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 210 15% 8%;
+    --foreground: 45 10% 94%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 210 12% 12%;
+    --card-foreground: 45 10% 94%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 210 12% 12%;
+    --popover-foreground: 45 10% 94%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 142 40% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 30% 20%;
+    --primary-hover: 142 45% 55%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 210 10% 18%;
+    --secondary-foreground: 45 10% 90%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 210 10% 18%;
+    --muted-foreground: 210 10% 55%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 175 30% 20%;
+    --accent-foreground: 175 40% 80%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 210 10% 22%;
+    --input: 210 10% 22%;
+    --ring: 142 40% 50%;
+
+    --routine-office: 142 40% 50%;
+    --routine-office-bg: 142 30% 15%;
+    --routine-5min: 200 60% 55%;
+    --routine-5min-bg: 200 50% 15%;
+    --routine-15min: 280 40% 60%;
+    --routine-15min-bg: 280 35% 15%;
+
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -99,7 +128,95 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
     @apply bg-background text-foreground;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .routine-card {
+    @apply relative overflow-hidden rounded-2xl p-6 transition-all duration-300 ease-out;
+    @apply hover:scale-[1.02] hover:shadow-lg active:scale-[0.98];
+    box-shadow: var(--shadow-card);
+  }
+
+  .routine-card-office {
+    background: linear-gradient(135deg, hsl(var(--routine-office-bg)) 0%, hsl(142 30% 98%) 100%);
+    border: 1px solid hsl(var(--routine-office) / 0.15);
+  }
+
+  .routine-card-5min {
+    background: linear-gradient(135deg, hsl(var(--routine-5min-bg)) 0%, hsl(200 50% 98%) 100%);
+    border: 1px solid hsl(var(--routine-5min) / 0.15);
+  }
+
+  .routine-card-15min {
+    background: linear-gradient(135deg, hsl(var(--routine-15min-bg)) 0%, hsl(280 35% 98%) 100%);
+    border: 1px solid hsl(var(--routine-15min) / 0.15);
+  }
+
+  .icon-container {
+    @apply flex items-center justify-center rounded-2xl p-3 transition-transform duration-300;
+  }
+
+  .icon-container-office {
+    background: hsl(var(--routine-office) / 0.12);
+    color: hsl(var(--routine-office));
+  }
+
+  .icon-container-5min {
+    background: hsl(var(--routine-5min) / 0.12);
+    color: hsl(var(--routine-5min));
+  }
+
+  .icon-container-15min {
+    background: hsl(var(--routine-15min) / 0.12);
+    color: hsl(var(--routine-15min));
+  }
+
+  .exercise-item {
+    @apply rounded-xl bg-card p-4 transition-all duration-200;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .exercise-item:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  .page-transition {
+    animation: fadeSlideIn 0.3s ease-out;
+  }
+
+  @keyframes fadeSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .detail-expand {
+    animation: expandIn 0.25s ease-out;
+  }
+
+  @keyframes expandIn {
+    from {
+      opacity: 0;
+      max-height: 0;
+    }
+    to {
+      opacity: 1;
+      max-height: 500px;
+    }
   }
 }
