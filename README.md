@@ -1,73 +1,53 @@
-# Welcome to your Lovable project
+# Pohybová Pohoda
 
-## Project info
+Build a modern, mobile-first static web application for physiotherapy exercise routines. The app acts as a guide for people with sedentary jobs to relieve neck and back pain. The app language is Czech.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+### Core Architecture & UX Flow
+1. **Landing View:** Display 3 main distinct cards for the routines: "Kancelářská sestava", "5 minutovka", and "15 minutovka". Use engaging, modern typography and distinct icons for each.
+2. **Routine View:** When a user clicks a routine, open a dedicated view (or a smooth transition).
+   - At the top, allow switching between "Varianta 1" and "Varianta 2" (use a Segmented Control or Tabs).
+   - **Default State:** Show the "Summary" (Stručná verze) content list. This should be a clean checklist or numbered list.
+   - **Detail Toggle:** Provide a clear "Zobrazit detaily" (Show Details) button/toggle. When active, expand the content to show the "Detailní popis" for each exercise with full instructions.
+   - Make sure the UI is optimized for mobile scrolling.
 
-## How can I edit this code?
+### Design Requirements
+- **Style:** Clean, minimalist, "medical/health tech" aesthetic (whites, soft greys, calming accent colors like sage green or soft blue).
+- **Mobile First:** Ensure buttons are thumb-friendly, text is legible on small screens, and padding is sufficient.
+- **Icons:** Use Lucide-react icons.
+  - Office routine: `Briefcase` or `Armchair`
+  - 5 min: `Zap` or `Timer`
+  - 15 min: `Activity` or `Dumbbell`
+- **Typography:** Sans-serif, high readability (e.g., Inter or SF Pro).
 
-There are several ways of editing your application.
+### Footer
+Add a collapsible footer (Accordion style) at the very bottom labeled "O aplikaci / Autor".
+- Content inside:
+  - "Autor: romanzdk@gmail.com"
+  - "Tato aplikace obsahuje cviky specificky zaměřené na sedavé zaměstnání a úlevu krční a bederní páteře."
+  - "Zdroje a metodika: Cviky byly sestaveny za pomoci ChatGPT a Gemini."
 
-**Use Lovable**
+### Content Data
+Attaching actual content texts.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+This project was built with [Lovable](https://lovable.dev).
 
-Changes made via Lovable will be committed automatically to this repo.
+**Live app**: https://zada.lovable.app
 
-**Use your preferred IDE**
+## Build with Lovable
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/21105883-f3bd-4a85-8714-f03d04f473f4).
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
-Follow these steps:
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
