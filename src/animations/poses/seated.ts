@@ -1,4 +1,4 @@
-import type { Frames, Keyframe, Point, Pose } from '../figure';
+import { LENGTHS, reach, skeleton, type Frames, type Keyframe, type Point, type Pose } from '../figure';
 import { handsAt, type Animations, type ExerciseAnimation } from './shared';
 
 const chair = { props: ['chair'], floorY: 121, farOffset: { x: -3, y: -1 } } satisfies Partial<ExerciseAnimation>;
@@ -37,15 +37,18 @@ const seatedFront: Pose = {
   hip: { x: 100, y: 92 }, torso: -90, neck: -90, face: 0, spread: 12, hipSpread: 8,
   upperArm: 98, forearm: 80, farUpperArm: 82, farForearm: 100,
   thigh: 120, shin: 90, foot: 100, farThigh: 60, farShin: 90, farFoot: 80,
-  stretch: { thigh: 0.3, farThigh: 0.3, shin: 0.74, farShin: 0.74, foot: 0.5, farFoot: 0.5 },
+  stretch: { upperArm: 1.12, forearm: 1.12, farUpperArm: 1.12, farForearm: 1.12, thigh: 0.3, farThigh: 0.3, shin: 0.74, farShin: 0.74, foot: 0.5, farFoot: 0.5 },
 };
 
 // Rotation seen from the front: the shoulders narrow, the face turns, one hand reaches behind to the backrest.
-const turnedRight = (otherHand: Point): Pose => {
+const turnedRight = (thigh: Point): Pose => {
   const turned = { ...seatedFront, spread: 6, turn: 1 };
-  const back = handsAt(turned, 1, { x: 85, y: 72 });
-  const front = handsAt(turned, -1, otherHand);
-  return { ...turned, upperArm: back.upperArm, forearm: back.forearm, farUpperArm: front.farUpperArm, farForearm: front.farForearm };
+  const { near, far } = skeleton(turned);
+  // The free arm reaches towards the viewer, so it is lengthened as much as it takes to meet the thigh.
+  const length = Math.max(1, Math.hypot(thigh.x - far.shoulder.x, thigh.y - far.shoulder.y) / (LENGTHS.upperArm + LENGTHS.forearm) + 0.02);
+  const [upperArm, forearm] = reach(near.shoulder, { x: 85, y: 72 }, LENGTHS.upperArm * 1.12, LENGTHS.forearm * 1.12, 1);
+  const [farUpperArm, farForearm] = reach(far.shoulder, thigh, LENGTHS.upperArm * length, LENGTHS.forearm * length, -1);
+  return { ...turned, upperArm, forearm, farUpperArm, farForearm, stretch: { ...turned.stretch, farUpperArm: length, farForearm: length } };
 };
 
 const flipAngle = (angle: number) => {
@@ -63,6 +66,13 @@ const otherSide = (p: Pose): Pose => ({
   forearm: flipAngle(p.farForearm ?? p.forearm),
   farUpperArm: flipAngle(p.upperArm),
   farForearm: flipAngle(p.forearm),
+  stretch: {
+    ...p.stretch,
+    upperArm: p.stretch?.farUpperArm,
+    forearm: p.stretch?.farForearm,
+    farUpperArm: p.stretch?.upperArm,
+    farForearm: p.stretch?.forearm,
+  },
 });
 
 const turnArrow = (direction: 1 | -1): Point[][] => [
@@ -156,7 +166,7 @@ export const seated: Animations = {
     ...chair,
     sides: true,
     frames: rotation(
-      turnedRight({ x: 113, y: 85 }),
+      turnedRight({ x: 111, y: 93 }),
       { start: 'Sed, nohy pevně na zemi', right: 'S výdechem otočka doprava, pravá ruka na opěradle', left: 'S výdechem otočka doleva, levá ruka na opěradle' },
       2000,
     ),
@@ -180,7 +190,7 @@ export const seated: Animations = {
     ...chair,
     sides: true,
     frames: rotation(
-      turnedRight({ x: 91, y: 86 }),
+      turnedRight({ x: 90, y: 93 }),
       { start: 'Sed rovně, pánev se nehýbe', right: 'Doprava i s hlavou, levá ruka na pravém stehně – 5–10 s', left: 'Doleva i s hlavou, pravá ruka na levém stehně – 5–10 s' },
       5000,
     ),

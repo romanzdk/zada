@@ -120,7 +120,7 @@ const BothSides = ({ spec, frame, pose, s }: { spec: Spec; frame: Keyframe; pose
     <>
       <Arm limbs={limbs} sleeve={COLORS.near} skin={COLORS.skin} />
       <circle cx={limbs.wrist.x} cy={limbs.wrist.y} r={3.6} fill={COLORS.skin} />
-      {spec.props.includes('thumbs') && <Bone from={limbs.wrist} to={step(limbs.wrist, torso - sign * 90, 6.5)} width={2.6} color={COLORS.face} />}
+      {spec.props.includes('thumbs') && <Bone from={limbs.wrist} to={step(limbs.wrist, torso - sign * 118, 7.5)} width={3} color={COLORS.skin} />}
     </>
   );
   const corners = [s.near.shoulder, s.far.shoulder, s.far.hip, s.near.hip].map((p) => `${p.x},${p.y}`).join(' ');

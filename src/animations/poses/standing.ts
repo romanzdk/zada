@@ -1,4 +1,4 @@
-import type { Frames, Point, Pose } from '../figure';
+import { blend, type Frames, type Point, type Pose } from '../figure';
 import { feetAt, type Animations, type ExerciseAnimation } from './shared';
 
 const floor = { props: [], floorY: 124, farOffset: { x: -3, y: -1 } } satisfies Partial<ExerciseAnimation>;
@@ -92,7 +92,8 @@ export const standing: Animations = {
       { view: 'front', label: 'S výdechem ruce do stran, lokty lehce pokrčené', hold: 1300, move: 0, pose: pulled(164, 187), arrows: apart },
       { view: 'back', label: 'Zezadu: lopatky k sobě', hold: 0, move: 800, pose: { ...behind, blades: 8 }, passing: true },
       { view: 'back', label: 'Zezadu: lopatky k sobě', hold: 1500, move: 0, pose: { ...behind, blades: 4 }, arrows: bladesIn },
-      { view: 'front', label: 'S nádechem pomalu zpět', hold: 900, move: 1800, pose: pulled(164, 187) },
+      { view: 'front', label: 'S nádechem pomalu zpět', hold: 0, move: 1000, pose: pulled(164, 187), passing: true },
+      { view: 'front', label: 'S nádechem pomalu zpět', hold: 700, move: 1000, pose: blend(pulled(164, 187), facing, 0.5) },
     ],
   },
 };

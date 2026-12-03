@@ -189,6 +189,32 @@ describe('what the texts hold still or move', () => {
     }
   });
 
+  it('keeps the hands on both knees and the head still while rocking', () => {
+    const above = poses('a2-5').filter(({ frame }) => frame.view === 'top');
+    for (const { s } of above) {
+      expect(dist(s.near.wrist, s.near.knee)).toBeLessThan(4);
+      expect(dist(s.far.wrist, s.far.knee)).toBeLessThan(4);
+    }
+    expect(spread(above.map(({ s }) => s.head.y))).toBeLessThan(0.5);
+    expect(spread(above.map(({ s }) => s.near.knee.y))).toBeGreaterThan(14);
+  });
+
+  it('shows the arms on their way back under the caption that says so', () => {
+    const [passingBy, halfway] = frames('b2-4').filter((f) => f.label === 'S nádechem pomalu zpět');
+    const width = (f: Keyframe) => dist(skeleton(f.pose).near.wrist, skeleton(f.pose).far.wrist);
+    expect(passingBy.passing).toBe(true);
+    expect(halfway.hold).toBeGreaterThan(0);
+    expect(width(halfway)).toBeLessThan(0.8 * width(passingBy));
+  });
+
+  it.each(['k4', 'k2-4'])('%s rests the free hand on a thigh, not in mid air', (id) => {
+    for (const { frame, s } of poses(id).filter(({ pose }) => pose.turn)) {
+      const hand = frame.behind === 'near' ? s.far.wrist : s.near.wrist;
+      const thighs = [s.near, s.far].map((l) => ({ x: (l.hip.x + l.knee.x) / 2, y: (l.hip.y + l.knee.y) / 2 }));
+      expect(Math.min(...thighs.map((t) => dist(hand, t)))).toBeLessThan(6);
+    }
+  });
+
   it('tips the knees in the wipers with the legs clearly bent', () => {
     for (const { pose } of poses('b2-9').filter(({ pose }) => pose.turn)) {
       expect(Math.abs(pose.thigh - pose.shin)).toBeGreaterThan(75);

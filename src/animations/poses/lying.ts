@@ -1,4 +1,4 @@
-import type { Frames, Keyframe, Point, Pose } from '../figure';
+import { LENGTHS, reach, skeleton, type Frames, type Keyframe, type Point, type Pose } from '../figure';
 import { feetAt, handsAt, type Animations, type ExerciseAnimation } from './shared';
 
 const mat = { props: ['mat'], floorY: 110, farOffset: { x: 3, y: -2 } } satisfies Partial<ExerciseAnimation>;
@@ -22,25 +22,26 @@ const flatten: Point[][] = [
 
 // Knees to chest, seen from the side and then from above while rocking.
 const hugged = handsAt({ ...onBack, thigh: -136, shin: 8, foot: -20 }, 1, { x: 86, y: 84 });
-const huggedAbove: Pose = {
-  hip: { x: 112, y: 65 }, torso: 180, neck: 180, face: 180, spread: 11, hipSpread: 8,
-  upperArm: 35, forearm: -49, farUpperArm: -35, farForearm: 49,
-  thigh: 191, shin: 0, foot: 0, farThigh: 169, farShin: 0, farFoot: 0,
-  stretch: { thigh: 0.6, farThigh: 0.6, shin: 0.5, farShin: 0.5, foot: 0.6, farFoot: 0.6 },
+// The shoulders and head stay put; the hips and knees sway, and the hands stay on the knees.
+const rocked = (side: -1 | 0 | 1): Pose => {
+  const tilt = (side * 9 * Math.PI) / 180;
+  const legs: Pose = {
+    hip: { x: 74 + LENGTHS.torso * Math.cos(tilt), y: 65 + LENGTHS.torso * Math.sin(tilt) },
+    torso: 180 + side * 9, neck: 180, face: 180, spread: 11, hipSpread: 8,
+    upperArm: 0, forearm: 0,
+    thigh: 191 - side * 14, shin: 0, foot: 0, farThigh: 169 - side * 14, farShin: 0, farFoot: 0,
+    stretch: { thigh: 0.75, farThigh: 0.75, shin: 0.55, farShin: 0.55, foot: 0.6, farFoot: 0.6 },
+  };
+  const s = skeleton(legs);
+  const [upperArm, forearm] = reach(s.near.shoulder, s.near.knee, LENGTHS.upperArm, LENGTHS.forearm, 1);
+  const [farUpperArm, farForearm] = reach(s.far.shoulder, s.far.knee, LENGTHS.upperArm, LENGTHS.forearm, -1);
+  return { ...legs, upperArm, forearm, farUpperArm, farForearm };
 };
-const rocked = (side: 1 | -1): Pose => ({
-  ...huggedAbove,
-  hip: { x: 112, y: 65 + side * 9 },
-  thigh: 191 - side * 14,
-  farThigh: 169 - side * 14,
-  forearm: -49 - side * 10,
-  farForearm: 49 - side * 10,
-});
 const rockArrows: Point[][] = [
   [{ x: 150, y: 58 }, { x: 150, y: 30 }],
   [{ x: 150, y: 72 }, { x: 150, y: 100 }],
 ];
-const rocking: Keyframe = { view: 'top', label: 'Shora: jemné pohupování ze strany na stranu – 20–30 s', hold: 200, move: 900, pose: huggedAbove, arrows: rockArrows };
+const rocking: Keyframe = { view: 'top', label: 'Shora: jemné pohupování ze strany na stranu – 20–30 s', hold: 200, move: 900, pose: rocked(0), arrows: rockArrows };
 
 // Windshield wipers, seen from above: the person's right side is at the bottom.
 const armsOut: Pose = {
@@ -125,6 +126,7 @@ export const lyingDown: Animations = {
   },
   'a2-5': {
     ...mat,
+    props: ['mat', 'kneeCaps'],
     frames: [
       { label: 'Leh na zádech', hold: 700, move: 1300, pose: onBack },
       { label: 'Obě kolena k hrudníku, obejmout rukama', hold: 1800, move: 0, pose: hugged },
