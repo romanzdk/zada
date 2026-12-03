@@ -132,7 +132,7 @@ const officeVariant2: Exercise[] = [
     movement: 'Nádech: hrudník dopředu, lopatky lehce k sobě. Výdech: zakulaťte záda, bradu lehce k hrudníku.',
     caution: 'Pohyb jde z páteře, ne z ramen. Netlačte do extrému.',
     duration: '6–8 pomalých cyklů',
-    detailedDescription: `Posaďte se na kraj židle, nohy na zemi. Položte ruce na stehna. S nádechem stáhněte ramena dozadu, prohněte hrudník vpřed a mírně vzhůru. S výdechem naopak zakulaťte záda, bradu přitáhněte k hrudi a ruce sklouzněte po stehnech k kolenům. Opakujte 6–8× plynule za sebou.`
+    detailedDescription: `Posaďte se na kraj židle, nohy na zemi. Položte ruce na stehna. S nádechem stáhněte ramena dozadu, prohněte hrudník vpřed a mírně vzhůru. S výdechem naopak zakulaťte záda, bradu přitáhněte k hrudi a ruce sklouzněte po stehnech ke kolenům. Opakujte 6–8× plynule za sebou.`
   },
   {
     id: 'k2-4',
