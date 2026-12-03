@@ -1,4 +1,4 @@
-import { Info, Mail, BookOpen, ChevronDown } from 'lucide-react';
+import { Info, Mail, BookOpen, ChevronDown, Globe, Github, Smartphone } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -28,6 +28,27 @@ const Footer = () => {
               </div>
             </div>
             
+            <div className="flex items-center gap-3">
+              <Globe className="w-4 h-4 text-muted-foreground flex-shrink-0" strokeWidth={2} />
+              <a href="https://romanzdk.com" className="text-sm text-primary hover:underline">
+                romanzdk.com
+              </a>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Github className="w-4 h-4 text-muted-foreground flex-shrink-0" strokeWidth={2} />
+              <a href="https://github.com/romanzdk/zada" className="text-sm text-primary hover:underline">
+                Zdrojový kód na GitHubu
+              </a>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <Smartphone className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" strokeWidth={2} />
+              <p className="text-sm text-foreground leading-relaxed">
+                Na iPhonu si ji můžete dát na plochu jako aplikaci: v Safari Sdílet → Přidat na plochu.
+              </p>
+            </div>
+
             <div className="flex items-start gap-3">
               <BookOpen className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" strokeWidth={2} />
               <div>
