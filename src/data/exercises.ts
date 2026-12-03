@@ -1,5 +1,3 @@
-// Exercise data types and content
-
 export interface Exercise {
   id: string;
   name: string;
@@ -114,7 +112,7 @@ const officeVariant2: Exercise[] = [
     movement: 'Bradu zasuňte dozadu (jako kdybys chtěl udělat „dvojitou bradu") → pak povolte.',
     caution: 'Nevystrkujte bradu dopředu, nezaklánějte hlavu. Pohyb je malý, ale cítíte ho hluboko v krku.',
     duration: '8–10×, každé podržte 1–2 s',
-    detailedDescription: `Uvolnění krku vsedě (úklony): Sedněte si vzpřímeně, ramena nechte volně. Pomalu uklánějte hlavu k rameni (ucho k pravému rameni, pak k levému). Na každou stranu setrvejte ~5 sekund. Tím protáhnete svaly krku a předejdete jejich ztuhnutí.`
+    detailedDescription: `Zasunutí brady vsedě: Posaďte se rovně, ramena nechte dole a dívejte se před sebe. Pomalu zasuňte bradu dozadu, jako byste chtěli udělat „dvojitou bradu". Hlavu nezaklánějte ani nepředklánějte – posouvá se vodorovně dozadu. Vydržte 1–2 sekundy a povolte. Opakujte 8–10×. Pohyb je malý, ale ucítíte ho hluboko v krku.`
   },
   {
     id: 'k2-2',
@@ -124,7 +122,7 @@ const officeVariant2: Exercise[] = [
     movement: 'Stáhněte lopatky dolů a lehce dozadu („ramena do kapes") → povolte.',
     caution: 'Žádné křečovité tlačení, neprohýbejte bedra.',
     duration: '6–8× (2 s stáhnout + 2 s povolit)',
-    detailedDescription: `Kroužení ramen: Vsedě proveďte 5 pomalých kroužků rameny směrem dozadu a 5 dopředu. Uvolníte tím trapézy a rozproudíte krev v oblasti šíje a ramen.`
+    detailedDescription: `Posaďte se rovně a ruce nechte volně. Stáhněte lopatky dolů a lehce dozadu, jako byste chtěli ramena zasunout do zadních kapes. Vydržte 2 sekundy a na 2 sekundy povolte. Netlačte křečovitě a neprohýbejte bedra. Opakujte 6–8×. Uleví to napjatým horním trapézům.`
   },
   {
     id: 'k2-3',
@@ -138,7 +136,7 @@ const officeVariant2: Exercise[] = [
   },
   {
     id: 'k2-4',
-    name: 'Otočka – ručník v zádech (rotace hrudníku)',
+    name: 'Otočka vsedě (rotace hrudníku)',
     focus: 'Uvolnění napětí v oblasti beder a mezi lopatkami.',
     startPosition: 'Sed rovně, pánev stabilní.',
     movement: 'Otočte hrudník doprava, pak doleva (hlava jde s trupem).',
@@ -248,7 +246,7 @@ const fiveMinVariant2: Exercise[] = [
     movement: 'Nádech: prohněte záda. Výdech: zakulaťte záda (bradu lehce k hrudníku).',
     caution: 'Žádné propadnutí v bedrech. Plynulý pohyb, ne rychlost.',
     duration: '6–10 cyklů',
-    detailedDescription: `Klekněte si na všechny čtyři (ruce pod rameny, kolena pod boky). S nádechem pomalu prohněte záda dolů, zvedněte hlavu. S výdechem naopak zakulaťte záda vzhůru, přitáhněte bradu k hrudi. Střídejte plynule 5–10×.`
+    detailedDescription: `Klekněte si na všechny čtyři (ruce pod rameny, kolena pod boky). S nádechem pomalu prohněte záda dolů, zvedněte hlavu. S výdechem naopak zakulaťte záda vzhůru, přitáhněte bradu k hrudi. Střídejte plynule 6–10×.`
   },
   {
     id: 'a2-4',
@@ -258,7 +256,7 @@ const fiveMinVariant2: Exercise[] = [
     movement: 'Ruce dopředu, čelo k zemi, volně dýchejte.',
     caution: 'Když táhne kolena, dejte mezi stehna a lýtka polštář. Dýchejte do břicha/boků.',
     duration: '30–45 s',
-    detailedDescription: `Z kleku na čtyřech přejděte do sedu na patách s koleny mírně od sebe. Natáhněte ruce daleko před sebe a položte čelo k zemi. Uvolněte se v této poloze ~20 sekund a volně dýchejte. Cvik pomáhá uvolnit bedra.`
+    detailedDescription: `Z kleku na čtyřech přejděte do sedu na patách s koleny mírně od sebe. Natáhněte ruce daleko před sebe a položte čelo k zemi. Uvolněte se v této poloze 30–45 sekund a volně dýchejte. Cvik pomáhá uvolnit bedra.`
   },
   {
     id: 'a2-5',
@@ -268,7 +266,7 @@ const fiveMinVariant2: Exercise[] = [
     movement: 'Přitáhněte obě kolena k hrudníku, jemně se pohoupejte.',
     caution: 'Bedra nechte „těžká" na podložce. Žádné trhání.',
     duration: '20–30 s',
-    detailedDescription: `Lehněte na záda, přitáhněte obě kolena k hrudníku naráz (objemte je rukama) a zkuste se 5–10 sekund lehce pohoupat ze strany na stranu – to uvolní celou oblast kříže.`
+    detailedDescription: `Lehněte na záda, přitáhněte obě kolena k hrudníku naráz (objemte je rukama) a zkuste se 20–30 sekund lehce pohoupat ze strany na stranu – to uvolní celou oblast kříže.`
   }
 ];
 
@@ -385,7 +383,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Bradu dozadu → povolte.',
     caution: 'Nezaklánět, ramena dolů.',
     duration: '10× (1–2 s výdrž)',
-    detailedDescription: `Pomalu otočte hlavu, jako byste se chtěli podívat přes rameno dozadu, chvíli vydržte a otočte na druhou stranu. Poté mírně zasuňte bradu dozadu (pohyb jako tvorba „dvojité brady") – tím aktivujete hluboké svaly na přední straně krku.`
+    detailedDescription: `Posaďte se rovně u zdi, nebo se k ní postavte. Pomalu zasuňte bradu dozadu (pohyb jako tvorba „dvojité brady") – tím aktivujete hluboké svaly na přední straně krku. Hlavu nezaklánějte a ramena nechte dole. Vydržte 1–2 sekundy a povolte. Opakujte 10×.`
   },
   {
     id: 'b2-2',
@@ -395,7 +393,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Tlačte hlavou dozadu do ručníku (hlava se nehýbe).',
     caution: 'Tlak jen „70 %", ne na krev. Žádná bolest / brnění.',
     duration: '5× (tlak 5 s, pauza 5 s)',
-    detailedDescription: `Vezměte složený ručník, položte si ho přes zátylek a uchopte oba konce před sebou. Vzpřímeně se posaďte a jemně tlačte hlavou dozadu proti odporu ručníku. Hlavu udržujte v prodloužení páteře. Vnímejte, jak se zapojují svaly přední strany krku. Držte tlak ~5 sekund, poté povolte. Opakujte 3–5×.`
+    detailedDescription: `Vezměte složený ručník, položte si ho přes zátylek a uchopte oba konce před sebou. Vzpřímeně se posaďte a jemně tlačte hlavou dozadu proti odporu ručníku. Hlavu udržujte v prodloužení páteře. Vnímejte, jak se zapojují svaly přední strany krku. Držte tlak 5 sekund, poté na 5 sekund povolte. Opakujte 5×.`
   },
   {
     id: 'b2-3',
@@ -405,7 +403,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Lehce vpřed, hrudník se „otevře".',
     caution: 'Neprohýbejte bedra, ramena netlačte k uším.',
     duration: '30–45 s',
-    detailedDescription: `Postavte se do dveří, předloktí opřete o zárubně a lehce přeneste váhu dopředu, až ucítíte protažení prsních svalů. Vydržte ~20 sekund. Tento strečink podpoří narovnání páteře a správné držení ramen.`
+    detailedDescription: `Postavte se do dveří, předloktí opřete o zárubně a lehce přeneste váhu dopředu, až ucítíte protažení prsních svalů. Vydržte 30–45 sekund. Tento strečink podpoří narovnání páteře a správné držení ramen.`
   },
   {
     id: 'b2-4',
@@ -415,7 +413,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Roztáhněte ruce do stran → lopatky k sobě → pomalu zpět.',
     caution: 'Lokty lehce pokrčené, žádné prohnutí v bedrech. Ať pracují lopatky, ne trapézy.',
     duration: '10–15×',
-    detailedDescription: `Vestoje uchopte odporovou gumu oběma rukama před tělem. S výdechem roztáhněte paže do stran, jako byste chtěli lopatky přitáhnout k sobě. Poté s nádechem kontrolovaně povolte zpět. Proveďte 8–12×.`
+    detailedDescription: `Vestoje uchopte odporovou gumu oběma rukama před tělem. S výdechem roztáhněte paže do stran, jako byste chtěli lopatky přitáhnout k sobě. Poté s nádechem kontrolovaně povolte zpět. Proveďte 10–15×.`
   },
   {
     id: 'b2-5',
@@ -425,7 +423,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Nádech: prohněte. Výdech: zakulaťte.',
     caution: 'Plynule.',
     duration: '8×',
-    detailedDescription: `Na podložce proveďte cvik kočky – střídavé vyhrbení a prohnutí zad v kleku na čtyřech s propojením dechu. Po 5–10 cyklech přejděte do pozice dítěte.`
+    detailedDescription: `Na podložce proveďte cvik kočky – střídavé vyhrbení a prohnutí zad v kleku na čtyřech s propojením dechu. Opakujte 8×.`
   },
   {
     id: 'b2-6',
@@ -435,7 +433,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Pravá ruka + levá noha natáhnout → zpět → vystřídat.',
     caution: 'Pánev se nekroutí, bedra se nepropadají. Radši menší rozsah, ale pevně.',
     duration: '6× na každou stranu (výdrž 2 s)',
-    detailedDescription: `Zůstaňte na všech čtyřech. Zpevněte břišní svaly a s nádechem natáhněte pravou ruku před sebe a levou nohu dozadu. Hlavu držte v prodloužení páteře. Vyrovnejte balanc a vydržte 2–3 sekundy. Proveďte 5–10× na každou stranu.`
+    detailedDescription: `Zůstaňte na všech čtyřech. Zpevněte břišní svaly a s nádechem natáhněte pravou ruku před sebe a levou nohu dozadu. Hlavu držte v prodloužení páteře. Vyrovnejte balanc a vydržte 2 sekundy. Proveďte 6× na každou stranu.`
   },
   {
     id: 'b2-7',
@@ -445,7 +443,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Zatněte hýždě → zvedněte pánev → pomalu dolů.',
     caution: 'Netlačte to do beder, máte cítit hlavně hýždě. Žebra nenechte „vyjet nahoru".',
     duration: '10–12× (2 s výdrž nahoře)',
-    detailedDescription: `Lehněte si na záda, pokrčte kolena. S výdechem zatněte hýždě a pomalu zvedejte pánev obratel po obratli vzhůru. V horní pozici vydržte 2 sekundy. Opakujte 10×.`
+    detailedDescription: `Lehněte si na záda, pokrčte kolena. S výdechem zatněte hýždě a pomalu zvedejte pánev obratel po obratli vzhůru. V horní pozici vydržte 2 sekundy. Opakujte 10–12×.`
   },
   {
     id: 'b2-8',
@@ -455,7 +453,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Přitáhněte jedno koleno k hrudníku.',
     caution: 'Bedra těžká na zemi.',
     duration: '20 s pravá + 20 s levá',
-    detailedDescription: `Po dokončení mostů nechte záda ležet na podložce. Přitáhněte pravé koleno k hrudníku. Levá noha může zůstat pokrčená nebo natažená na zemi. Bedra držte celou dobu přitisknutá k zemi. Vydržte ~15 sekund, pak nohu vyměňte.`
+    detailedDescription: `Po dokončení mostů nechte záda ležet na podložce. Přitáhněte pravé koleno k hrudníku. Levá noha může zůstat pokrčená nebo natažená na zemi. Bedra držte celou dobu přitisknutá k zemi. Vydržte 20 sekund, pak nohu vyměňte.`
   },
   {
     id: 'b2-9',
@@ -465,7 +463,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Kolena doprava → zpět → doleva.',
     caution: 'Ramena zůstávají na zemi, bez bolesti.',
     duration: '6× pomalu na každou stranu',
-    detailedDescription: `Položte ruce upažené do "T" a pokrčte nohy v kolenou. Pomalu přetočte obě pokrčené nohy na jednu stranu (kolena k zemi), přitom hlavu otočte na opačnou stranu. Hrudník a ramena zůstávají přitisknuté k podložce. Vydržte ~15 sek., poté pomalu přetočte nohy na druhou stranu.`
+    detailedDescription: `Položte ruce upažené do "T" a pokrčte nohy v kolenou. Pomalu přetočte obě pokrčené nohy na jednu stranu (kolena k zemi), přitom hlavu otočte na opačnou stranu. Hrudník a ramena zůstávají přitisknuté k podložce. Poté pomalu přetočte nohy na druhou stranu. Opakujte 6× na každou stranu.`
   }
 ];
 

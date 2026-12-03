@@ -1,9 +1,9 @@
 import { Armchair, Zap, Activity, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router';
 import { Routine } from '@/data/exercises';
 
 interface RoutineCardProps {
   routine: Routine;
-  onClick: () => void;
 }
 
 const iconMap = {
@@ -12,7 +12,7 @@ const iconMap = {
   '15min': Activity,
 };
 
-const RoutineCard = ({ routine, onClick }: RoutineCardProps) => {
+const RoutineCard = ({ routine }: RoutineCardProps) => {
   const Icon = iconMap[routine.icon];
   
   const cardClasses = {
@@ -34,9 +34,9 @@ const RoutineCard = ({ routine, onClick }: RoutineCardProps) => {
   };
 
   return (
-    <button
-      onClick={onClick}
-      className={`${cardClasses[routine.icon]} w-full text-left cursor-pointer group`}
+    <Link
+      to={`/sestava/${routine.slug}`}
+      className={`${cardClasses[routine.icon]} block group`}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-4 flex-1">
@@ -62,7 +62,7 @@ const RoutineCard = ({ routine, onClick }: RoutineCardProps) => {
           strokeWidth={2}
         />
       </div>
-    </button>
+    </Link>
   );
 };
 

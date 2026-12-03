@@ -1,12 +1,9 @@
-import { useNavigate } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import RoutineCard from '@/components/RoutineCard';
 import { routines } from '@/data/exercises';
 
 const Index = () => {
-  const navigate = useNavigate();
-  
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
@@ -26,11 +23,7 @@ const Index = () => {
           {/* Routine cards */}
           <div className="space-y-4">
             {routines.map((routine) => (
-              <RoutineCard
-                key={routine.id}
-                routine={routine}
-                onClick={() => navigate(`/sestava/${routine.slug}`)}
-              />
+              <RoutineCard key={routine.id} routine={routine} />
             ))}
           </div>
           
