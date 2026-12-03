@@ -142,7 +142,7 @@ const officeVariant2: Exercise[] = [
     movement: 'Otočte hrudník doprava, pak doleva (hlava jde s trupem).',
     caution: 'Netahejte se rukama do rotace, žádné škubnutí.',
     duration: '2× na každou stranu, výdrž 5–10 s',
-    detailedDescription: `Sedněte si rovně, chodidla opřená o zem. Pravou ruku položte na levé stehno a otočte trup i hlavu doleva, přičemž levou rukou se opřete o opěradlo židle za sebou. Vydržte ~10 s a vnímejte protažení páteře. Poté otočte na druhou stranu.`
+    detailedDescription: `Sedněte si rovně, chodidla opřená o zem, pánev se nehýbe. Levou ruku položte na pravé stehno a otočte trup i hlavu doprava, pravou rukou se jen lehce opřete o opěradlo židle za sebou. Vydržte 5–10 sekund a vnímejte protažení páteře. Vraťte se a stejně se otočte doleva. Na každou stranu 2×.`
   }
 ];
 
@@ -193,7 +193,7 @@ Chyba: Záklon trupu ve snaze dostat se dál. To přenáší tlak do bederní p�
     duration: 'Střídavě 1 minuta (cca 10 opakování)',
     detailedDescription: `Pozice: Zpět na všech čtyřech. Záda jsou rovná jako stůl (neutrální páteř).
 
-Pohyb: S výdechem natáhněte pravou ruku dopředu a levou nohu dozadu.
+Pohyb: S výdechem natáhněte pravou ruku dopředu a levou nohu dozadu. Vraťte se a vystřídejte strany. Pokračujte střídavě 1 minutu (cca 10 opakování).
 
 Cíl: Vytáhnout se do dálky, ne do výšky. Představte si, že máte na zádech položený tác s vodou a nesmíte ho vylít. Pánev se nesmí naklánět.
 
@@ -226,7 +226,7 @@ const fiveMinVariant2: Exercise[] = [
     movement: '1. Ucho k pravému rameni. 2. Ucho k levému rameni. 3. Brada k hrudníku.',
     caution: 'Žádné kroužení hlavou dokola. Tah ano, bolest ne. Ramena nesmí lézt k uším.',
     duration: '3× 10–15 s',
-    detailedDescription: `V sedě nebo ve stoje s rovnými zády pomalu uklánějte hlavu k pravému a levému rameni (ucho směrem k rameni). Na každé straně vydržte ~15 sekund. Poté skloňte hlavu vpřed – bradu směrem k hrudníku – a protáhněte zadní stranu krku.`
+    detailedDescription: `V sedě nebo ve stoje s rovnými zády pomalu ukloňte hlavu k pravému rameni (ucho směrem k rameni) a vydržte 10–15 sekund. Totéž k levému rameni. Poté skloňte hlavu vpřed – bradu směrem k hrudníku – a na 10–15 sekund protáhněte zadní stranu krku. Celé kolo zopakujte 3×.`
   },
   {
     id: 'a2-2',
@@ -236,7 +236,7 @@ const fiveMinVariant2: Exercise[] = [
     movement: 'Zvedněte ramena k uším → nechte je spadnout dolů (uvolnit).',
     caution: 'Neotáčejte hlavou. Ať je to „uvolnění", ne posilování.',
     duration: '10×',
-    detailedDescription: `Posaďte se rovně a několikrát zvedněte ramena směrem k uším a zase je nechte spadnout dolů. Můžete také dělat pomalé krouživé pohyby rameny – 5× směrem dopředu a 5× dozadu. Tím se uvolní napětí v oblasti trapézů a krku.`
+    detailedDescription: `Posaďte se rovně nebo se postavte. Zvedněte ramena směrem k uším a nechte je volně spadnout dolů. Hlavou neotáčejte, jde o uvolnění, ne o posilování. Opakujte 10×. Uvolní se tím napětí v oblasti trapézů a krku.`
   },
   {
     id: 'a2-3',
@@ -282,7 +282,7 @@ const fifteenMinVariant1: Exercise[] = [
     duration: '1 min/strana',
     detailedDescription: `Postavte se zády ke stěně. Vložte tenisák mezi stěnu a svalnatou část ramene (horní trapéz). Nikdy netlačte přímo na páteř nebo kost.
 
-Najděte citlivé místo (trigger point). Zatlačte do míčku vahou těla tak, aby bolest byla „sladká" (na škále 1–10 hledejte 6–7). Vydržte na místě 30 sekund, nebo provádějte pomalé pohyby paží.`
+Najděte citlivé místo (trigger point). Zatlačte do míčku vahou těla tak, aby bolest byla „sladká" (na škále 1–10 hledejte 6–7). Na místě vydržte, nebo provádějte pomalé pohyby paží. Každé straně věnujte 1 minutu, klidně na dvou místech po 30 sekundách.`
   },
   {
     id: 'b2',
@@ -413,7 +413,7 @@ const fifteenMinVariant2: Exercise[] = [
     movement: 'Roztáhněte ruce do stran → lopatky k sobě → pomalu zpět.',
     caution: 'Lokty lehce pokrčené, žádné prohnutí v bedrech. Ať pracují lopatky, ne trapézy.',
     duration: '10–15×',
-    detailedDescription: `Vestoje uchopte odporovou gumu oběma rukama před tělem. S výdechem roztáhněte paže do stran, jako byste chtěli lopatky přitáhnout k sobě. Poté s nádechem kontrolovaně povolte zpět. Proveďte 10–15×.`
+    detailedDescription: `Vestoje nebo vsedě uchopte odporovou gumu oběma rukama před hrudníkem. S výdechem roztáhněte paže do stran, jako byste chtěli lopatky přitáhnout k sobě. Poté s nádechem kontrolovaně povolte zpět. Proveďte 10–15×.`
   },
   {
     id: 'b2-5',

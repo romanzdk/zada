@@ -6,11 +6,11 @@ const Footer = () => {
       <div className="container max-w-lg mx-auto px-4 py-4">
         <details className="group">
           <summary className="flex items-center justify-between py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <Info className="w-4 h-4" strokeWidth={2} />
               <span>O aplikaci / Autor</span>
             </div>
-            <ChevronDown className="w-4 h-4 text-muted-foreground transition-transform group-open:rotate-180" strokeWidth={2} />
+            <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" strokeWidth={2} />
           </summary>
           <div className="space-y-4 pt-2 pb-4">
             <div className="flex items-start gap-3">

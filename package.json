@@ -48,8 +48,5 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/romanzdk/zada.git"
-  },
-  "engines": {
-    "node": ">=22.12"
   }
 }

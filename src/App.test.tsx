@@ -38,6 +38,11 @@ describe("app served under the GitHub Pages base path", () => {
     expect(screen.getByRole("link", { name: "Zpět na přehled" })).toHaveAttribute("href", "/zada/");
   });
 
+  it("warns about pain on the routine page without opening the footer", () => {
+    open("sestava/kancelar");
+    expect(screen.getByRole("note")).toHaveTextContent("Při ostré bolesti nebo brnění cvičení přerušte.");
+  });
+
   it("carries a health disclaimer", () => {
     open("");
     expect(screen.getByText(/nenahrazuje vyšetření/)).toBeInTheDocument();

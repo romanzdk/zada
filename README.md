@@ -16,7 +16,7 @@ Každá sestava má dvě varianty a u každého cviku stručný i podrobný popi
 
 ## Vývoj
 
-Potřebujete Node.js 24 (viz `.nvmrc`).
+Potřebujete Node.js 24.15 nebo novější (viz `.nvmrc`).
 
 ```sh
 npm ci
@@ -40,11 +40,11 @@ Postaveno na React, TypeScript, Vite a Tailwind CSS. Bez backendu, cookies a mě
 
 ## Nasazení
 
-Push do `main` spustí [GitHub Actions](.github/workflows/pages.yml): lint, testy, build a nasazení na GitHub Pages.
+Push do `main` spustí [GitHub Actions](.github/workflows/pages.yml): lint, testy, build a nasazení na GitHub Pages (v nastavení repozitáře musí být zdroj Pages „GitHub Actions“).
 
 ## Upozornění
 
-Cviky byly sestaveny za pomoci ChatGPT a Gemini a neprošly kontrolou fyzioterapeuta. Aplikace nenahrazuje vyšetření ani radu lékaře. Při ostré bolesti, brnění nebo zhoršení potíží cvičení přerušte.
+Cviky byly sestaveny za pomoci ChatGPT a Gemini. Aplikace nenahrazuje vyšetření ani radu lékaře. Při ostré bolesti, brnění nebo zhoršení potíží cvičení přerušte.
 
 ## Licence
 

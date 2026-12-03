@@ -17,7 +17,7 @@ const staticRoutes = (): Plugin => {
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir);
     },
-    closeBundle() {
+    writeBundle() {
       const index = resolve(outDir, "index.html");
       copyFileSync(index, resolve(outDir, "404.html"));
       for (const { slug } of routines) {

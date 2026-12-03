@@ -9,7 +9,6 @@ const DetailToggle = ({ showDetails, onToggle }: DetailToggleProps) => {
   return (
     <button
       onClick={onToggle}
-      aria-pressed={showDetails}
       className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
         showDetails
           ? 'bg-primary text-primary-foreground'

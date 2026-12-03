@@ -70,6 +70,10 @@ const RoutineDetail = () => {
             />
           </div>
           
+          <p role="note" className="text-xs text-muted-foreground mb-4">
+            Při ostré bolesti nebo brnění cvičení přerušte.
+          </p>
+
           {/* Exercise list */}
           <div className="space-y-3">
             {currentVariant?.exercises.map((exercise, index) => (
