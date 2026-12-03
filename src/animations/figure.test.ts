@@ -1,5 +1,5 @@
 import { exerciseAnimations } from './exerciseAnimations';
-import { LENGTHS, blend, poseAt, skeleton, type Point } from './figure';
+import { ANGLES, blend, poseAt, skeleton, withFarLimbs, type Point } from './figure';
 import { routines } from '@/data/exercises';
 
 const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -11,16 +11,23 @@ describe('exercise animations', () => {
     expect(exerciseIds.has(id)).toBe(true);
   });
 
-  it.each(Object.entries(exerciseAnimations))('%s keeps limb lengths while moving', (_, spec) => {
-    const [a, b] = spec.frames;
-    for (const t of [0, 0.3, 0.5, 0.8, 1]) {
-      const s = skeleton(blend(a.pose, b.pose, t));
-      for (const side of [s.near, s.far]) {
-        expect(dist(s.hip, side.knee)).toBeCloseTo(LENGTHS.thigh);
-        expect(dist(side.knee, side.ankle)).toBeCloseTo(LENGTHS.shin);
-        expect(dist(s.shoulder, side.elbow)).toBeCloseTo(LENGTHS.upperArm);
-      }
-    }
+  it.each(Object.entries(exerciseAnimations))('%s never swings a limb the long way round', (_, spec) => {
+    spec.frames.forEach((frame, i) => {
+      const from = withFarLimbs(frame.pose);
+      const to = withFarLimbs(spec.frames[(i + 1) % spec.frames.length].pose);
+      for (const key of ANGLES) expect(Math.abs(to[key] - from[key])).toBeLessThan(180);
+    });
+  });
+
+  it('alternates sides in bird-dog, always with the opposite arm and leg', () => {
+    const reaching = exerciseAnimations.a3.frames
+      .map((f) => withFarLimbs(f.pose))
+      .filter((p) => p.upperArm !== p.farUpperArm)
+      .map((p) => ({ nearArm: p.upperArm < 45, farArm: p.farUpperArm < 45, nearLeg: p.thigh > 135, farLeg: p.farThigh > 135 }));
+    expect(reaching).toEqual([
+      { nearArm: true, farArm: false, nearLeg: false, farLeg: true },
+      { nearArm: false, farArm: true, nearLeg: true, farLeg: false },
+    ]);
   });
 
   it('holds the start pose, then the end pose with its own label', () => {

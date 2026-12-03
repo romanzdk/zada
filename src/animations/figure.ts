@@ -1,6 +1,7 @@
 export type Point = { x: number; y: number };
 
-// Absolute segment angles in degrees, SVG coordinates: 0 = right, 90 = down.
+// Absolute segment angles in degrees, SVG coordinates: 0 = right, 90 = down. They are blended
+// numerically, so write neighbouring poses less than 180 apart or the limb swings the long way round.
 export interface Pose {
   hip: Point;
   torso: number;
@@ -60,7 +61,22 @@ const limbs = (shoulder: Point, hip: Point, upperArm: number, forearm: number, t
   return { elbow, wrist, knee, ankle, toe };
 };
 
-export const skeleton = (pose: Pose): Skeleton => {
+export const ANGLES = [
+  'torso', 'neck', 'face', 'upperArm', 'forearm', 'thigh', 'shin', 'foot',
+  'farUpperArm', 'farForearm', 'farThigh', 'farShin', 'farFoot',
+] as const;
+
+export const withFarLimbs = (p: Pose): Required<Pose> => ({
+  ...p,
+  farUpperArm: p.farUpperArm ?? p.upperArm,
+  farForearm: p.farForearm ?? p.forearm,
+  farThigh: p.farThigh ?? p.thigh,
+  farShin: p.farShin ?? p.shin,
+  farFoot: p.farFoot ?? p.foot,
+});
+
+export const skeleton = (input: Pose): Skeleton => {
+  const pose = withFarLimbs(input);
   const shoulder = step(pose.hip, pose.torso, LENGTHS.torso);
   const head = step(shoulder, pose.neck, LENGTHS.neck + LENGTHS.headRadius);
   return {
@@ -69,33 +85,11 @@ export const skeleton = (pose: Pose): Skeleton => {
     head,
     eye: step(head, pose.face, LENGTHS.headRadius * 0.55),
     near: limbs(shoulder, pose.hip, pose.upperArm, pose.forearm, pose.thigh, pose.shin, pose.foot),
-    far: limbs(
-      shoulder,
-      pose.hip,
-      pose.farUpperArm ?? pose.upperArm,
-      pose.farForearm ?? pose.forearm,
-      pose.farThigh ?? pose.thigh,
-      pose.farShin ?? pose.shin,
-      pose.farFoot ?? pose.foot,
-    ),
+    far: limbs(shoulder, pose.hip, pose.farUpperArm, pose.farForearm, pose.farThigh, pose.farShin, pose.farFoot),
   };
 };
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-
-const ANGLES = [
-  'torso', 'neck', 'face', 'upperArm', 'forearm', 'thigh', 'shin', 'foot',
-  'farUpperArm', 'farForearm', 'farThigh', 'farShin', 'farFoot',
-] as const;
-
-const withFarLimbs = (p: Pose): Required<Pose> => ({
-  ...p,
-  farUpperArm: p.farUpperArm ?? p.upperArm,
-  farForearm: p.farForearm ?? p.forearm,
-  farThigh: p.farThigh ?? p.thigh,
-  farShin: p.farShin ?? p.shin,
-  farFoot: p.farFoot ?? p.foot,
-});
 
 export const blend = (a: Pose, b: Pose, t: number): Pose => {
   const from = withFarLimbs(a);
@@ -114,8 +108,10 @@ export interface Keyframe {
   move: number;
 }
 
+export type Frames = [Keyframe, Keyframe, ...Keyframe[]];
+
 // Each keyframe holds its pose for `hold` ms, then moves to the next one over `move` ms; the last one moves back to the first.
-export const poseAt = (frames: Keyframe[], ms: number): { pose: Pose; label: string } => {
+export const poseAt = (frames: Frames, ms: number): { pose: Pose; label: string } => {
   const total = frames.reduce((sum, f) => sum + f.hold + f.move, 0);
   let t = ms % total;
   for (let i = 0; i < frames.length; i++) {

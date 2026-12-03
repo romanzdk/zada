@@ -1,15 +1,20 @@
-import type { Keyframe, Point } from './figure';
+import type { Frames, Point, Pose } from './figure';
 
 export type Prop = 'chair' | 'mat';
 
 export interface ExerciseAnimation {
-  frames: Keyframe[];
+  frames: Frames;
   props: Prop[];
   floorY: number;
   farOffset: Point;
 }
 
 const seated = { x: 80, y: 92 };
+
+const allFours: Pose = {
+  hip: { x: 74, y: 74 }, torso: 0, neck: 18, face: 60, upperArm: 90, forearm: 90, thigh: 90, shin: 180, foot: 180,
+};
+const allFoursStart = { label: 'Vzpor klečmo, záda rovná jako stůl', hold: 900, move: 1400, pose: allFours };
 
 export const exerciseAnimations: Record<string, ExerciseAnimation> = {
   // Zásuvka (Chin Tuck): the head slides straight back, eyes stay on the horizon.
@@ -33,27 +38,26 @@ export const exerciseAnimations: Record<string, ExerciseAnimation> = {
     ],
   },
 
-  // Bird-Dog: from all fours, the far arm and the near (opposite) leg reach out level with the back.
+  // Bird-Dog: from all fours, one arm and the opposite leg reach out level with the back, then the sides swap.
+  // The figure faces right, so its near limbs are the right ones.
   a3: {
     props: ['mat'],
     floorY: 106,
     farOffset: { x: 3, y: -2 },
     frames: [
+      allFoursStart,
       {
-        label: 'Vzpor klečmo, záda rovná jako stůl',
-        hold: 900,
-        move: 1400,
-        pose: { hip: { x: 74, y: 74 }, torso: 0, neck: 18, face: 60, upperArm: 90, forearm: 90, thigh: 90, shin: 180, foot: 180 },
-      },
-      {
-        label: 'Výdech: protilehlá ruka a noha do dálky',
+        label: 'Výdech: pravá ruka a levá noha do dálky',
         hold: 1800,
         move: 1400,
-        pose: {
-          hip: { x: 74, y: 74 }, torso: 0, neck: 18, face: 60, upperArm: 90, forearm: 90,
-          thigh: 180, shin: 180, foot: 90,
-          farUpperArm: -6, farForearm: -6, farThigh: 90, farShin: 180, farFoot: 180,
-        },
+        pose: { ...allFours, upperArm: -6, forearm: -6, farUpperArm: 90, farForearm: 90, farThigh: 180, farShin: 180, farFoot: 90 },
+      },
+      allFoursStart,
+      {
+        label: 'Výdech: levá ruka a pravá noha do dálky',
+        hold: 1800,
+        move: 1400,
+        pose: { ...allFours, thigh: 180, shin: 180, foot: 90, farUpperArm: -6, farForearm: -6, farThigh: 90, farShin: 180, farFoot: 180 },
       },
     ],
   },
