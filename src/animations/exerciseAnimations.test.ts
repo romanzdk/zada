@@ -1,5 +1,5 @@
 import { exerciseAnimations } from './exerciseAnimations';
-import { poseAt, skeleton, withDefaults, type Keyframe, type Point } from './figure';
+import { poseAt, settle, skeleton, withDefaults, type Keyframe, type Point } from './figure';
 import { routines } from '@/data/exercises';
 
 const exercises = routines.flatMap((r) => r.variants.flatMap((v) => v.exercises));
@@ -36,6 +36,33 @@ describe('every exercise animation', () => {
         expect(p.y).toBeLessThanOrEqual((frame.view === 'top' ? 130 : spec.floorY + 4));
       }
     }
+  });
+
+  it.each(animations)('%s keeps every caption on screen long enough to read', (_, spec) => {
+    const total = spec.frames.reduce((sum, f) => sum + f.hold + f.move, 0);
+    const runs: { label: string; ms: number }[] = [];
+    for (let ms = 0; ms < total; ms += 50) {
+      const { label } = poseAt(spec.frames, ms);
+      const last = runs[runs.length - 1];
+      if (last?.label === label) last.ms += 50;
+      else runs.push({ label, ms: 50 });
+    }
+    if (runs.length > 1 && runs[0].label === runs[runs.length - 1].label) runs[0].ms += runs.pop()!.ms;
+    for (const run of runs) expect(run, run.label).toSatisfy((r: { ms: number }) => r.ms >= 1700);
+  });
+
+  it.each(animations)('%s stops on a pause only where the drawing shows its caption', (_, spec) => {
+    const total = spec.frames.reduce((sum, f) => sum + f.hold + f.move, 0);
+    for (let ms = 0; ms < total; ms += 100) {
+      const settled = settle(spec.frames, ms);
+      if (settled === ms) continue;
+      expect(spec.frames[poseAt(spec.frames, settled).index].passing).toBeFalsy();
+    }
+  });
+
+  it.each(animations)('%s gives two-sided drawings a width', (_, spec) => {
+    for (const frame of spec.frames) if (frame.view === 'front' || frame.view === 'back') expect(frame.pose.spread).toBeTruthy();
+    if (spec.sides) expect(spec.frames.some((f) => f.pose.spread)).toBe(true);
   });
 
   it.each(animations)('%s has a short caption for every position', (_, spec) => {
@@ -148,6 +175,32 @@ describe('what the texts hold still or move', () => {
     const [relaxed, pulled] = poses('k2-2');
     expect(pulled.pose.shrug).toBeLessThan(relaxed.pose.shrug);
     expect(pulled.pose.blades).toBeLessThan(relaxed.pose.blades);
+  });
+
+  it('keeps the arms straight through the whole band pull-apart', () => {
+    const { frames: all } = exerciseAnimations.b7;
+    const total = all.reduce((sum, f) => sum + f.hold + f.move, 0);
+    for (let ms = 0; ms < total; ms += 100) {
+      const { pose, index } = poseAt(all, ms);
+      if (all[index].view !== 'front') continue;
+      const p = withDefaults(pose);
+      expect(Math.abs(p.upperArm - p.forearm)).toBeLessThan(5);
+      expect(Math.abs(p.farUpperArm - p.farForearm)).toBeLessThan(5);
+    }
+  });
+
+  it('tips the knees in the wipers with the legs clearly bent', () => {
+    for (const { pose } of poses('b2-9').filter(({ pose }) => pose.turn)) {
+      expect(Math.abs(pose.thigh - pose.shin)).toBeGreaterThan(75);
+    }
+  });
+
+  it('opens the chest together with the top arm in the open book', () => {
+    const [closed, open] = poses('b4');
+    expect(open.pose.spread).toBeGreaterThan(2 * closed.pose.spread);
+    expect(open.s.near.shoulder.y - closed.s.near.shoulder.y).toBeGreaterThan(4);
+    expect(open.s.near.wrist.y).toBeGreaterThan(open.s.near.shoulder.y + 20);
+    expect(Math.sign(open.pose.turn)).toBe(-Math.sign(closed.pose.turn));
   });
 
   it.each(['b7', 'b2-4'])('%s spreads the hands far apart', (id) => {

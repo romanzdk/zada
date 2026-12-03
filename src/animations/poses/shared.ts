@@ -1,6 +1,6 @@
 import { LENGTHS, reach, skeleton, type Frames, type Point, type Pose } from '../figure';
 
-export type Prop = 'chair' | 'mat' | 'towel' | 'band' | 'kneePad' | 'thumbs';
+export type Prop = 'chair' | 'mat' | 'towel' | 'band' | 'kneePad' | 'kneeCaps' | 'thumbs';
 
 export interface ExerciseAnimation {
   frames: Frames;
@@ -10,7 +10,7 @@ export interface ExerciseAnimation {
   wallX?: number;
   postX?: number;
   ball?: { radius: number; kind: 'tennis' | 'overball' };
-  // Mark the right and left side in the views that show both.
+  // Mark the right and left side in the drawings that have a `spread`, so show both.
   sides?: boolean;
 }
 

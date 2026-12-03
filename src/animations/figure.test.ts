@@ -72,6 +72,17 @@ describe('figure engine', () => {
     expect(withDefaults(at.pose)).toEqual(withDefaults(frames[index].pose));
   });
 
+  it.each([400, 1900])('does not settle on a passing position when paused at %i ms', (ms) => {
+    const passing: Frames = [
+      { label: 'a', hold: 100, move: 500, pose: standing },
+      { label: 'b', hold: 0, move: 500, passing: true, pose: { ...standing, upperArm: 45 } },
+      { label: 'b', hold: 100, move: 500, pose: { ...standing, upperArm: 0 } },
+      { label: 'a', hold: 0, move: 500, passing: true, pose: { ...standing, upperArm: 45 } },
+    ];
+    const at = poseAt(passing, settle(passing, ms));
+    expect(at.index).toBe(ms === 400 ? 2 : 0);
+  });
+
   it('keeps the place when paused during a hold', () => {
     expect(settle(frames, 50)).toBe(50);
     expect(settle(frames, 1150)).toBe(1150);

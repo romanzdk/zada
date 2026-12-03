@@ -95,11 +95,11 @@ const fourLean = handsAt(
   { x: 107, y: 81 },
 );
 
-const figureFour = (mirror: boolean, onTop: string, lean: string): Keyframe[] => [
-  { view: 'front', mirror, label: onTop, hold: 2400, move: 0, pose: fourFront },
-  { mirror, label: 'Z boku: rovná záda', hold: 900, move: 1500, pose: fourUp },
+const figureFour = (mirror: boolean, onTop: string, lean: string): Frames => [
+  { view: 'front', mirror, label: onTop, hold: 2400, move: 0, pose: fourFront, legsInFront: true },
+  { mirror, label: 'Z boku: rovná záda', hold: 1500, move: 1500, pose: fourUp },
   { mirror, label: lean, hold: 3500, move: 1500, pose: fourLean },
-  { mirror, label: 'Z boku: rovná záda', hold: 300, move: 0, pose: fourUp },
+  { mirror, label: 'Z boku: rovná záda', hold: 1000, move: 0, pose: fourUp },
 ];
 
 // Cat on a chair.
@@ -126,7 +126,7 @@ const shrugArrows: Point[][] = [
 
 const neckZoom = '50 18 100 65';
 const neutralFront: Keyframe = { view: 'front', zoom: neckZoom, label: 'Sed rovně, ramena dole', hold: 700, move: 1300, pose: seatedFront };
-const chinSide: Keyframe = { zoom: chinZoom, label: 'Z boku: brada k hrudníku', hold: 700, move: 1300, pose: sit };
+const chinSide: Keyframe = { zoom: chinZoom, label: 'Z boku: sed rovně', hold: 1200, move: 1300, pose: sit };
 
 // Towel behind the head: both hands hold it in front, the head does not move.
 const towel = handsAt({ ...sit, torso: -90, neck: -87 }, 1, { x: 104, y: 59 }, { x: 103, y: 58 });
@@ -150,7 +150,7 @@ export const seated: Animations = {
     frames: [
       ...figureFour(false, 'Pravý kotník na levém koleni', 'Mírný předklon, pravé koleno klesá – 30 s'),
       ...figureFour(true, 'Druhá strana: levý kotník na pravém koleni', 'Mírný předklon, levé koleno klesá – 30 s'),
-    ] as Keyframe[] as Frames,
+    ],
   },
   k4: {
     ...chair,
@@ -189,21 +189,22 @@ export const seated: Animations = {
     ...chair,
     sides: true,
     frames: [
-      neutralFront,
+      { ...neutralFront, hold: 1200 },
       { ...neutralFront, label: 'Ucho k pravému rameni – 10–15 s', hold: 3500, pose: { ...seatedFront, neck: -126 } },
       neutralFront,
       { ...neutralFront, label: 'Ucho k levému rameni – 10–15 s', hold: 3500, pose: { ...seatedFront, neck: -54 } },
-      { ...neutralFront, hold: 500, move: 0 },
+      { ...neutralFront, hold: 1200, move: 0 },
       chinSide,
       { ...chinSide, label: 'Brada k hrudníku – 10–15 s', hold: 3500, pose: { ...sit, neck: -42, face: 58 } },
-      { ...chinSide, hold: 500, move: 0 },
+      { ...chinSide, hold: 1100, move: 0 },
     ],
   },
   'a2-2': {
     ...chair,
     frames: [
-      { view: 'front', zoom: neckZoom, label: 'Nechte ramena volně spadnout', hold: 1100, move: 900, pose: seatedFront },
-      { view: 'front', zoom: neckZoom, label: 'Zvedněte ramena k uším', hold: 700, move: 350, pose: { ...seatedFront, shrug: 8 }, arrows: shrugArrows },
+      { view: 'front', zoom: neckZoom, label: 'Sed rovně, ramena volně', hold: 1400, move: 900, pose: seatedFront },
+      { view: 'front', zoom: neckZoom, label: 'Zvedněte ramena k uším', hold: 1200, move: 350, pose: { ...seatedFront, shrug: 8 }, arrows: shrugArrows },
+      { view: 'front', zoom: neckZoom, label: 'Nechte je volně spadnout', hold: 1600, move: 0, pose: seatedFront },
     ],
   },
   'b2-1': { ...chair, wallX: 58, frames: chinTuck('Sed rovně u zdi, ramena dole', 'Brada dozadu – výdrž 1–2 s, pak povolit', 1600) },

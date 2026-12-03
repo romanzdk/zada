@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 import { Pause, Play } from 'lucide-react';
-import { poseAt, settle } from '@/animations/figure';
+import { poseAt, settle, type Keyframe } from '@/animations/figure';
 import { exerciseAnimations, type ExerciseAnimation as Spec } from '@/animations/exerciseAnimations';
 import FigureDrawing from '@/components/FigureDrawing';
 
@@ -56,17 +56,19 @@ const CAPTION_CLASS = 'text-xs text-center text-muted-foreground mt-1';
 
 const uniqueLabels = (spec: Spec) => [...new Set(spec.frames.map((frame) => frame.label))];
 
-// One position per caption, preferably a held one; a caption of a continuous movement has only waypoints.
+const stillKey = (frame: Keyframe) => `${frame.mirror ? 'mirrored ' : ''}${frame.label}`;
+
+// One position per caption and side, preferably a held one; a caption of a continuous movement has only waypoints.
 const stillFrames = (spec: Spec) =>
-  uniqueLabels(spec).map((label) => {
-    const named = spec.frames.filter((f) => f.label === label);
+  [...new Set(spec.frames.map(stillKey))].map((key) => {
+    const named = spec.frames.filter((f) => stillKey(f) === key);
     return named.find((f) => f.hold > 0) ?? named[0];
   });
 
 const StillPositions = ({ spec }: { spec: Spec }) => (
   <figure className={`${FIGURE_CLASS} space-y-3`}>
     {stillFrames(spec).map((frame) => (
-      <div key={frame.label}>
+      <div key={stillKey(frame)}>
         <FigureDrawing spec={spec} frame={frame} pose={frame.pose} name={frame.label} />
         <p aria-hidden="true" className={CAPTION_CLASS}>
           {frame.label}
@@ -76,7 +78,7 @@ const StillPositions = ({ spec }: { spec: Spec }) => (
   </figure>
 );
 
-const MovingFigure = ({ spec }: { spec: Spec }) => {
+const MovingFigure = ({ spec, name }: { spec: Spec; name: string }) => {
   const ref = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
   const inView = useInView(ref);
@@ -102,7 +104,7 @@ const MovingFigure = ({ spec }: { spec: Spec }) => {
       <button
         type="button"
         onClick={toggle}
-        aria-label={paused ? 'Spustit animaci' : 'Pozastavit animaci'}
+        aria-label={`${paused ? 'Spustit' : 'Pozastavit'} animaci: ${name}`}
         className="absolute inset-0 flex items-start justify-end rounded-lg p-2"
       >
         <span className="rounded-full bg-card/90 p-1.5 shadow-sm">
@@ -113,11 +115,11 @@ const MovingFigure = ({ spec }: { spec: Spec }) => {
   );
 };
 
-const ExerciseAnimation = ({ exerciseId }: { exerciseId: string }) => {
+const ExerciseAnimation = ({ exerciseId, name }: { exerciseId: string; name: string }) => {
   const spec = exerciseAnimations[exerciseId];
   const reduced = useReducedMotion();
   if (!spec) return null;
-  return reduced ? <StillPositions spec={spec} /> : <MovingFigure key={exerciseId} spec={spec} />;
+  return reduced ? <StillPositions spec={spec} /> : <MovingFigure key={exerciseId} spec={spec} name={name} />;
 };
 
 export default ExerciseAnimation;

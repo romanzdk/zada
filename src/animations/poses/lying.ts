@@ -24,7 +24,7 @@ const flatten: Point[][] = [
 const hugged = handsAt({ ...onBack, thigh: -136, shin: 8, foot: -20 }, 1, { x: 86, y: 84 });
 const huggedAbove: Pose = {
   hip: { x: 112, y: 65 }, torso: 180, neck: 180, face: 180, spread: 11, hipSpread: 8,
-  upperArm: 42, forearm: -32, farUpperArm: -42, farForearm: 32,
+  upperArm: 35, forearm: -49, farUpperArm: -35, farForearm: 49,
   thigh: 191, shin: 0, foot: 0, farThigh: 169, farShin: 0, farFoot: 0,
   stretch: { thigh: 0.6, farThigh: 0.6, shin: 0.5, farShin: 0.5, foot: 0.6, farFoot: 0.6 },
 };
@@ -33,6 +33,8 @@ const rocked = (side: 1 | -1): Pose => ({
   hip: { x: 112, y: 65 + side * 9 },
   thigh: 191 - side * 14,
   farThigh: 169 - side * 14,
+  forearm: -49 - side * 10,
+  farForearm: 49 - side * 10,
 });
 const rockArrows: Point[][] = [
   [{ x: 150, y: 58 }, { x: 150, y: 30 }],
@@ -51,22 +53,23 @@ const wiped = (side: 1 | -1): Pose => ({
   ...armsOut,
   turn: -side,
   thigh: side * 60,
-  shin: side * 6,
-  foot: side * 20,
-  stretch: { thigh: 0.9, farThigh: 0.9, shin: 0.9, farShin: 0.9 },
+  shin: side * -30,
+  foot: side * -20,
+  stretch: { thigh: 0.95, farThigh: 0.95, shin: 0.95, farShin: 0.95 },
 });
 
-// Open book, seen from above: lying on one side, the top arm sweeps over to the floor behind.
+// Open book, seen from above: lying on one side, the top arm sweeps over to the floor behind and the chest follows.
 const closedBook: Pose = {
-  hip: { x: 112, y: 80 }, torso: 180, neck: 180, face: -90, upperArm: -90, forearm: -90, thigh: -90, shin: 0, foot: 0,
+  hip: { x: 112, y: 80 }, torso: 180, neck: 180, face: 180, spread: 3.5, hipSpread: 2, turn: -1,
+  upperArm: -90, forearm: -90, thigh: -90, shin: 0, foot: 0,
 };
-const openBook: Pose = { ...closedBook, stretch: { upperArm: -1, forearm: -1, eye: -1 } };
+const openBook: Pose = { ...closedBook, spread: 10, turn: 1, stretch: { upperArm: -1, forearm: -1 } };
 const sweep: Point[][] = [[{ x: 88, y: 50 }, { x: 94, y: 70 }, { x: 94, y: 92 }, { x: 88, y: 112 }]];
 
-const book = (mirror: boolean, start: string): Keyframe[] => [
+const book = (mirror: boolean, start: string): Frames => [
   { view: 'top', mirror, label: start, hold: 1100, move: 2400, pose: closedBook },
   { view: 'top', mirror, label: 'S nádechem horní paži obloukem za sebe, pohled za rukou', hold: 1800, move: 2400, pose: openBook, arrows: sweep },
-  { view: 'top', mirror, label: start, hold: 400, move: 0, pose: closedBook },
+  { view: 'top', mirror, label: start, hold: 700, move: 0, pose: closedBook },
 ];
 
 // Tennis ball under the buttock: hands and feet stay, the hips draw a small circle over the ball.
@@ -80,15 +83,16 @@ const circleArrow: Point[][] = [[200, 250, 300, 350, 400, 450].map((a) => ({
   y: 80 + 7 * Math.sin((a * Math.PI) / 180),
 }))];
 
-const kneading = (mirror: boolean, start: string): Keyframe[] => {
-  const round = [[4, 0], [0, -2.5], [-4, 0], [0, 1.5]].map(([dx, dy]): Keyframe => ({
+const kneading = (mirror: boolean, start: string): Frames => {
+  const circle = (dx: number, dy: number): Keyframe => ({
     mirror, label: 'Pomalu kružte přes bolestivé body', hold: 0, move: 500, pose: circling(dx, dy), arrows: circleArrow,
-  }));
+  });
+  const round: Frames = [circle(4, 0), circle(0, -2.5), circle(-4, 0), circle(0, 1.5)];
   return [
-    { mirror, label: start, hold: 1200, move: 500, pose: circling(0, 0) },
+    { mirror, label: start, hold: 2200, move: 500, pose: circling(0, 0) },
     ...round,
     ...round,
-    { mirror, label: 'Na bolestivém místě můžete vydržet – 1 min', hold: 1800, move: 0, pose: circling(4, 0) },
+    { mirror, label: 'Na bolestivém místě vydržte – celkem 1 min na stranu', hold: 1800, move: 0, pose: circling(4, 0) },
   ];
 };
 
@@ -96,8 +100,8 @@ const kneading = (mirror: boolean, start: string): Keyframe[] => {
 const overball = { x: 74, y: 102.5 };
 const overBall = handsAt({ ...onBack, torso: 205, bend: -5, neck: 200, face: -58, ball: overball }, 1, { x: 45, y: 87 });
 const extended: Pose = {
-  ...onBack, torso: 188, bend: -18, neck: 166, face: -120, ball: overball,
-  upperArm: -159, forearm: 126, stretch: { upperArm: 0.62, forearm: 0.9 },
+  ...onBack, torso: 186, bend: -15, neck: 176, face: -98, ball: overball,
+  upperArm: -159, forearm: 131, stretch: { upperArm: 0.62, forearm: 0.95 },
 };
 
 // Dead bug: one knee and the opposite palm press a ball, the free pair reaches out. Near limbs are the right ones.
@@ -128,17 +132,16 @@ export const lyingDown: Animations = {
       { ...rocking, pose: rocked(1) },
       { ...rocking, pose: rocked(-1) },
       { ...rocking, hold: 300, move: 0 },
-      { label: 'Obě kolena k hrudníku, obejmout rukama', hold: 500, move: 1300, pose: hugged },
+      { label: 'Obě kolena k hrudníku, obejmout rukama', hold: 1200, move: 1300, pose: hugged },
     ],
   },
   b2: {
     ...mat,
-    sides: true,
     ball: { radius: 4.5, kind: 'tennis' },
     frames: [
       ...kneading(false, 'Polosed, tenisák pod pravou hýždí'),
       ...kneading(true, 'Druhá strana: tenisák pod levou hýždí'),
-    ] as Keyframe[] as Frames,
+    ],
   },
   b3: {
     ...mat,
@@ -150,11 +153,10 @@ export const lyingDown: Animations = {
   },
   b4: {
     ...mat,
-    sides: true,
     frames: [
       ...book(false, 'Shora: leh na levém boku, ruce před sebou'),
       ...book(true, 'Druhá strana: leh na pravém boku'),
-    ] as Keyframe[] as Frames,
+    ],
   },
   b5: {
     ...mat,
@@ -163,10 +165,10 @@ export const lyingDown: Animations = {
     frames: [
       { label: 'Overball mezi pravým kolenem a levou dlaní, tlačit', hold: 1000, move: 1700, pose: rightKneeBall },
       { label: 'S výdechem pravá ruka a levá noha do dálky', hold: 900, move: 1700, pose: reachRightArm },
-      { label: 'Overball mezi pravým kolenem a levou dlaní, tlačit', hold: 700, move: 1100, pose: rightKneeBall },
-      { label: 'Vyměnit: míč mezi levým kolenem a pravou dlaní', hold: 1000, move: 1700, pose: leftKneeBall },
+      { label: 'Zpět – po 8–10× na jedné diagonále vyměnit', hold: 1200, move: 1100, pose: rightKneeBall },
+      { label: 'Overball mezi levým kolenem a pravou dlaní, tlačit', hold: 1000, move: 1700, pose: leftKneeBall },
       { label: 'S výdechem levá ruka a pravá noha do dálky', hold: 900, move: 1700, pose: reachLeftArm },
-      { label: 'Vyměnit: míč mezi levým kolenem a pravou dlaní', hold: 700, move: 1100, pose: leftKneeBall },
+      { label: 'Zpět – po 8–10× na jedné diagonále vyměnit', hold: 1200, move: 1100, pose: leftKneeBall },
     ],
   },
   b6: { ...mat, frames: gluteBridge('Leh na zádech, chodidla na zemi', 'Pánev nahoru, silně stiskněte hýždě', 1400) },
@@ -182,6 +184,7 @@ export const lyingDown: Animations = {
   },
   'b2-9': {
     ...mat,
+    props: ['mat', 'kneeCaps'],
     sides: true,
     frames: [
       { view: 'top', label: 'Shora: kolena pokrčená, ruce do T', hold: 800, move: 1800, pose: armsOut },

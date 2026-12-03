@@ -51,7 +51,6 @@ const Ball = ({ spec, at }: { spec: Spec; at?: Point }) =>
   spec.ball && at ? <circle cx={at.x} cy={at.y} r={spec.ball.radius} fill={COLORS[spec.ball.kind]} /> : null;
 
 const Chair = ({ view, floorY }: { view: Keyframe['view']; floorY: number }) => {
-  if (view === 'top') return null;
   const seat = view ? { x: 76, width: 48 } : { x: 60, width: 46 };
   return (
     <g fill={COLORS.prop}>
@@ -127,15 +126,18 @@ const BothSides = ({ spec, frame, pose, s }: { spec: Spec; frame: Keyframe; pose
   const corners = [s.near.shoulder, s.far.shoulder, s.far.hip, s.near.hip].map((p) => `${p.x},${p.y}`).join(' ');
   const bandLine = spec.props.includes('band') && <Band from={s.near.wrist} to={s.far.wrist} />;
   // Seen from above, raised knees are closer to the viewer than the trunk.
+  const inFront = frame.view === 'top' || frame.legsInFront;
   const legs = (
     <>
-      <Leg limbs={s.near} pants={COLORS.pants} />
       <Leg limbs={s.far} pants={COLORS.pants} />
+      <Leg limbs={s.near} pants={COLORS.pants} />
+      {spec.props.includes('kneeCaps') &&
+        [s.near, s.far].map((l, i) => <circle key={i} cx={l.knee.x} cy={l.knee.y} r={5.4} fill={COLORS.farPants} />)}
     </>
   );
   return (
     <>
-      {frame.view !== 'top' && legs}
+      {!inFront && legs}
       {frame.behind === 'near' && arm(s.near, 1)}
       {frame.behind === 'far' && arm(s.far, -1)}
       {back && bandLine}
@@ -146,9 +148,12 @@ const BothSides = ({ spec, frame, pose, s }: { spec: Spec; frame: Keyframe; pose
           const at = step(step(s.shoulder, torso, shrug - 10), torso - 90, sign * blades);
           return <ellipse key={sign} cx={at.x} cy={at.y} rx={3.4} ry={7} transform={`rotate(${sign * 14} ${at.x} ${at.y})`} fill={COLORS.blade} />;
         })}
-      {frame.view === 'top' && legs}
+      {inFront && legs}
       {frame.behind !== 'near' && arm(s.near, 1)}
       {frame.behind !== 'far' && arm(s.far, -1)}
+      {back &&
+        spec.props.includes('band') &&
+        [s.near.wrist, s.far.wrist].map((at, i) => <circle key={i} cx={at.x} cy={at.y} r={4.6} fill="none" stroke={COLORS.band} strokeWidth={2.2} />)}
       <circle cx={s.head.x} cy={s.head.y} r={LENGTHS.headRadius} fill={back ? COLORS.hair : COLORS.skin} />
       {!back && (
         <>
@@ -180,7 +185,7 @@ const Arrow = ({ points }: { points: Point[] }) => {
 
 const SideMarks = ({ view, box }: { view: Keyframe['view']; box: number[] }) => {
   const [x, y, width, height] = box;
-  const size = width / 22;
+  const size = width / 18;
   const left = { x: x + size, y: y + height / 2 };
   const right = { x: x + width - size, y: y + height / 2 };
   const [rightSide, leftSide] =

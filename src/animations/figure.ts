@@ -96,25 +96,23 @@ export const skeleton = (input: Pose): Skeleton => {
   const shoulder = step(pose.hip, pose.torso, LENGTHS.torso);
   const head = step(shoulder, pose.neck, (LENGTHS.neck + LENGTHS.headRadius) * factor(pose, 'neck'));
   const side = (from: Point, sign: number, width: number) => step(from, pose.torso - 90, sign * width);
-  const limbs = (sign: number, angles: [Segment & keyof FullPose, Segment][]): Limbs => {
+  const limbs = (sign: number, [upperArm, forearm, thigh, shin, foot]: readonly (typeof ANGLES)[number][]): Limbs => {
     const root = side(step(shoulder, pose.torso, pose.shrug), sign, pose.spread);
     const hip = side(pose.hip, sign, pose.hipSpread);
-    const [upperArm, forearm, thigh, shin, foot] = angles;
-    const next = (from: Point, [angle]: [Segment & keyof FullPose, Segment], length: number) =>
-      step(from, pose[angle] as number, length * factor(pose, angle));
+    const next = (from: Point, segment: (typeof ANGLES)[number], length: number) =>
+      step(from, pose[segment], length * factor(pose, segment));
     const elbow = next(root, upperArm, LENGTHS.upperArm);
     const knee = next(hip, thigh, LENGTHS.thigh);
     const ankle = next(knee, shin, LENGTHS.shin);
     return { shoulder: root, hip, elbow, wrist: next(elbow, forearm, LENGTHS.forearm), knee, ankle, toe: next(ankle, foot, LENGTHS.foot) };
   };
-  const own = (key: Segment & keyof FullPose): [Segment & keyof FullPose, Segment] => [key, key];
   return {
     hip: pose.hip,
     shoulder,
     head,
     eye: step(head, pose.face, LENGTHS.headRadius * 0.55 * factor(pose, 'eye')),
-    near: limbs(1, (['upperArm', 'forearm', 'thigh', 'shin', 'foot'] as const).map(own)),
-    far: limbs(-1, (['farUpperArm', 'farForearm', 'farThigh', 'farShin', 'farFoot'] as const).map(own)),
+    near: limbs(1, ['upperArm', 'forearm', 'thigh', 'shin', 'foot']),
+    far: limbs(-1, ['farUpperArm', 'farForearm', 'farThigh', 'farShin', 'farFoot']),
   };
 };
 
@@ -159,12 +157,15 @@ export interface Keyframe {
   mirror?: boolean;
   zoom?: string;
   behind?: 'near' | 'far';
+  legsInFront?: boolean;
   arrows?: Point[][];
+  // A waypoint whose drawing does not show its caption yet; a pause never stops on it.
+  passing?: boolean;
 }
 
 export type Frames = [Keyframe, Keyframe, ...Keyframe[]];
 
-const duration = (frames: Frames) => frames.reduce((sum, f) => sum + f.hold + f.move, 0);
+const duration = (frames: Keyframe[]) => frames.reduce((sum, f) => sum + f.hold + f.move, 0);
 
 const locate = (frames: Frames, ms: number) => {
   let t = ms % duration(frames);
@@ -193,5 +194,10 @@ export const settle = (frames: Frames, ms: number): number => {
   const { index, t } = locate(frames, ms);
   const { hold, move } = frames[index];
   if (t < hold) return ms;
-  return easeInOut((t - hold) / move) < 0.5 ? ms - t + hold : ms - t + hold + move;
+  const forward = easeInOut((t - hold) / move) >= 0.5;
+  const target = forward ? (index + 1) % frames.length : index;
+  if (!frames[target].passing) return ms - t + hold + (forward ? move : 0);
+  const ahead = frames.map((_, i) => (target + i) % frames.length).filter((i) => !frames[i].passing);
+  const rest = ahead.find((i) => frames[i].label === frames[target].label) ?? ahead[0];
+  return duration(frames.slice(0, rest));
 };

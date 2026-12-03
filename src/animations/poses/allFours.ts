@@ -51,11 +51,11 @@ const kneelingForward: Pose = handsAt(
 const tuckArrow: Point[][] = [[{ x: 67, y: 83 }, { x: 66, y: 94 }, { x: 74, y: 102 }]];
 const forwardArrow: Point[][] = [[{ x: 102, y: 55 }, { x: 118, y: 55 }]];
 
-const lunge = (mirror: boolean, labels: [string, string, string]): Keyframe[] => [
-  { mirror, label: labels[0], hold: 1200, move: 700, pose: kneelingStill },
+const lunge = (mirror: boolean, labels: [string, string, string]): Frames => [
+  { mirror, label: labels[0], hold: 2000, move: 700, pose: kneelingStill },
   { mirror, label: labels[1], hold: 1500, move: 1600, pose: kneelingStill, arrows: tuckArrow },
   { mirror, label: labels[2], hold: 3500, move: 1600, pose: kneelingForward, arrows: forwardArrow },
-  { mirror, label: labels[0], hold: 400, move: 0, pose: kneelingStill },
+  { mirror, label: labels[0], hold: 1000, move: 0, pose: kneelingStill },
 ];
 
 export const onAllFours: Animations = {
@@ -71,11 +71,10 @@ export const onAllFours: Animations = {
     props: ['mat', 'kneePad'],
     floorY: 121,
     farOffset: { x: -3, y: -1 },
-    sides: true,
     frames: [
       ...lunge(false, ['Pravá noha vpřed, levé koleno na podložce', 'Zatnout levou hýždi, podsadit pánev', 'Jemně přenést váhu vpřed – 30 s']),
       ...lunge(true, ['Druhá noha: levá vpřed, pravé koleno na podložce', 'Zatnout pravou hýždi, podsadit pánev', 'Jemně přenést váhu vpřed – 30 s']),
-    ] as Keyframe[] as Frames,
+    ],
   },
   a3: {
     ...mat,
@@ -86,11 +85,11 @@ export const onAllFours: Animations = {
     ...mat,
     frames: [
       { label: 'Klek na čtyřech', hold: 900, move: 900, pose: allFours },
-      { label: 'Sed na paty, ruce dopředu, čelo k zemi', hold: 0, move: 900, pose: halfBack },
+      { label: 'Sed na paty, ruce dopředu, čelo k zemi', hold: 0, move: 900, pose: halfBack, passing: true },
       { label: 'Sed na paty, ruce dopředu, čelo k zemi', hold: 2000, move: 1600, pose: child },
       { label: 'Volně dýchejte do břicha a boků – 30–45 s', hold: 400, move: 1600, pose: { ...child, bend: 11 } },
       { label: 'Volně dýchejte do břicha a boků – 30–45 s', hold: 400, move: 900, pose: child },
-      { label: 'Klek na čtyřech', hold: 0, move: 900, pose: halfBack },
+      { label: 'Klek na čtyřech', hold: 0, move: 900, pose: halfBack, passing: true },
     ],
   },
   'b2-5': { ...mat, frames: catCow('Nádech: prohnout', 'Výdech: zakulatit') },
