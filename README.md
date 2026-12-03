@@ -16,7 +16,7 @@ Každá sestava má dvě varianty a u každého cviku stručný i podrobný popi
 
 ## Vývoj
 
-Potřebujete Node.js 24.15 nebo novější (viz `.nvmrc`).
+Potřebujete Node.js 24 (24.15 nebo novější, viz `.nvmrc`).
 
 ```sh
 npm ci
