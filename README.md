@@ -12,7 +12,7 @@ Mobilní webová aplikace se sestavami cviků proti bolesti krční a bederní p
 | 5 minutovka | 5 min | [`/sestava/5min`](https://romanzdk.github.io/zada/sestava/5min/) |
 | 15 minutovka | 15 min | [`/sestava/15min`](https://romanzdk.github.io/zada/sestava/15min/) |
 
-Každá sestava má dvě varianty a u každého cviku stručný i podrobný popis.
+Každá sestava má dvě varianty a u každého cviku stručný i podrobný popis. U části cviků je i kreslená animace; klepnutím se pozastaví.
 
 ## Vývoj
 
@@ -34,6 +34,7 @@ npm run preview
 | `src/data/exercises.ts` | všechny sestavy a texty cviků |
 | `src/pages/` | stránky (přehled, sestava, 404) |
 | `src/components/` | části stránek |
+| `src/animations/` | kreslené animace cviků; pózy se přiřazují podle `id` cviku v `exerciseAnimations.ts` |
 | `vite.config.ts` | build; pro každou sestavu vytvoří vlastní `index.html`, aby fungovaly přímé odkazy na GitHub Pages |
 
 Postaveno na React, TypeScript, Vite a Tailwind CSS. Bez backendu, cookies a měření návštěvnosti.

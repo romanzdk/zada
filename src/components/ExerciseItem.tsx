@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, Clock, Target, AlertCircle, Move } from 'lucide-react';
 import { Exercise } from '@/data/exercises';
+import ExerciseAnimation from '@/components/ExerciseAnimation';
 
 interface ExerciseItemProps {
   exercise: Exercise;
@@ -26,6 +27,8 @@ const ExerciseItem = ({ exercise, index, showDetails }: ExerciseItemProps) => {
           <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
             {exercise.focus}
           </p>
+
+          <ExerciseAnimation exerciseId={exercise.id} />
           
           <div className="flex items-center gap-2 mt-2">
             <Clock className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={2} />
