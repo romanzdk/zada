@@ -45,12 +45,12 @@ describe('ExerciseAnimation', () => {
   });
 
   it('does not run while scrolled out of view', () => {
-    let report: (visible: boolean) => void = () => {};
+    let report: (...visible: boolean[]) => void = () => {};
     vi.stubGlobal(
       'IntersectionObserver',
       class {
         constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
-          report = (visible) => callback([{ isIntersecting: visible }]);
+          report = (...visible) => callback(visible.map((isIntersecting) => ({ isIntersecting })));
         }
         observe() {}
         disconnect() {}
@@ -59,7 +59,7 @@ describe('ExerciseAnimation', () => {
     render(<ExerciseAnimation exerciseId="k2" />);
     advance(3000);
     expect(caption()).toBe(START);
-    act(() => report(true));
+    act(() => report(false, true));
     advance(2100);
     expect(caption()).toBe(END);
   });

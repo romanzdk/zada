@@ -75,7 +75,7 @@ const useInView = (ref: RefObject<Element>) => {
   const [inView, setInView] = useState(typeof IntersectionObserver === 'undefined');
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined' || !ref.current) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    const observer = new IntersectionObserver((entries) => setInView(entries[entries.length - 1].isIntersecting));
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, [ref]);
