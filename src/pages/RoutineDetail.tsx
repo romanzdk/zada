@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import VariantTabs from '@/components/VariantTabs';
 import DetailToggle from '@/components/DetailToggle';
 import ExerciseItem from '@/components/ExerciseItem';
+import NotFound from '@/pages/NotFound';
 import { getRoutineBySlug } from '@/data/exercises';
 import { Armchair, Zap, Activity, Clock } from 'lucide-react';
 
@@ -22,17 +23,7 @@ const RoutineDetail = () => {
   const [activeVariant, setActiveVariant] = useState<'varianta1' | 'varianta2'>('varianta1');
   const [showDetails, setShowDetails] = useState(false);
   
-  if (!routine) {
-    return (
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header showBack onBack={() => navigate('/')} />
-        <div className="flex-1 flex items-center justify-center">
-          <p className="text-muted-foreground">Sestava nenalezena</p>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
+  if (!routine) return <NotFound />;
   
   const Icon = iconMap[routine.icon];
   const currentVariant = routine.variants.find(v => v.id === activeVariant);
@@ -79,6 +70,10 @@ const RoutineDetail = () => {
             />
           </div>
           
+          <p role="note" className="text-xs text-muted-foreground mb-4">
+            Při ostré bolesti nebo brnění cvičení přerušte.
+          </p>
+
           {/* Exercise list */}
           <div className="space-y-3">
             {currentVariant?.exercises.map((exercise, index) => (
