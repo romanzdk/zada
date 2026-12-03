@@ -43,6 +43,13 @@ describe("app served under the GitHub Pages base path", () => {
     expect(screen.getByRole("note")).toHaveTextContent("Při ostré bolesti nebo brnění cvičení přerušte.");
   });
 
+  it("links to the source code and the author's site, and explains the home screen", () => {
+    open("");
+    expect(screen.getByRole("link", { name: "romanzdk.com", hidden: true })).toHaveAttribute("href", "https://romanzdk.com");
+    expect(screen.getByRole("link", { name: "Zdrojový kód na GitHubu", hidden: true })).toHaveAttribute("href", "https://github.com/romanzdk/zada");
+    expect(screen.getByText(/Přidat na plochu/)).toBeInTheDocument();
+  });
+
   it("carries a health disclaimer", () => {
     open("");
     expect(screen.getByText(/nenahrazuje vyšetření/)).toBeInTheDocument();
@@ -64,9 +71,9 @@ describe("exercise data", () => {
 });
 
 describe("exercise animations", () => {
-  it("draws an animation only for exercises that have one", () => {
+  it("draws an animation next to every exercise", () => {
     open("sestava/kancelar");
-    expect(screen.getAllByRole("figure")).toHaveLength(1);
+    expect(screen.getAllByRole("figure")).toHaveLength(routines[0].variants[0].exercises.length);
     expect(screen.getByRole("img", { name: /^Vzpřímený sed, pohled na horizont/ })).toBeInTheDocument();
   });
 });

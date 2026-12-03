@@ -28,7 +28,7 @@ const ExerciseItem = ({ exercise, index, showDetails }: ExerciseItemProps) => {
             {exercise.focus}
           </p>
 
-          <ExerciseAnimation exerciseId={exercise.id} />
+          <ExerciseAnimation exerciseId={exercise.id} name={exercise.name} />
           
           <div className="flex items-center gap-2 mt-2">
             <Clock className="w-3.5 h-3.5 text-muted-foreground" strokeWidth={2} />
