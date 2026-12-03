@@ -64,9 +64,9 @@ describe("exercise data", () => {
 });
 
 describe("exercise animations", () => {
-  it("draws an animation only for exercises that have one", () => {
+  it("draws an animation next to every exercise", () => {
     open("sestava/kancelar");
-    expect(screen.getAllByRole("figure")).toHaveLength(1);
+    expect(screen.getAllByRole("figure")).toHaveLength(routines[0].variants[0].exercises.length);
     expect(screen.getByRole("img", { name: /^Vzpřímený sed, pohled na horizont/ })).toBeInTheDocument();
   });
 });
