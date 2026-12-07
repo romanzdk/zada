@@ -29,9 +29,26 @@ const staticRoutes = (): Plugin => {
   };
 };
 
+// Added at build only: the dev server needs inline scripts that this policy blocks.
+const csp = (): Plugin => ({
+  name: "csp",
+  apply: "build",
+  transformIndexHtml: () => [
+    {
+      tag: "meta",
+      attrs: {
+        "http-equiv": "Content-Security-Policy",
+        content:
+          "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'",
+      },
+      injectTo: "head-prepend",
+    },
+  ],
+});
+
 export default defineConfig({
   base,
-  plugins: [react(), staticRoutes()],
+  plugins: [react(), csp(), staticRoutes()],
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
