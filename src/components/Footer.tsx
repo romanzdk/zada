@@ -1,4 +1,4 @@
-import { Info, Mail, BookOpen, ChevronDown, Globe, Github, Smartphone } from 'lucide-react';
+import { Info, Mail, BookOpen, ChevronDown, Globe, Star, Smartphone } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -35,13 +35,6 @@ const Footer = () => {
               </a>
             </div>
 
-            <div className="flex items-center gap-3">
-              <Github className="w-4 h-4 text-muted-foreground flex-shrink-0" strokeWidth={2} />
-              <a href="https://github.com/romanzdk/zada" className="text-sm text-primary hover:underline">
-                Zdrojový kód na GitHubu
-              </a>
-            </div>
-
             <div className="flex items-start gap-3">
               <Smartphone className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" strokeWidth={2} />
               <p className="text-sm text-foreground leading-relaxed">
@@ -72,6 +65,15 @@ const Footer = () => {
             </p>
           </div>
         </details>
+        <a
+          href="https://github.com/romanzdk/zada"
+          target="_blank"
+          rel="noopener"
+          className="mt-2 inline-flex min-h-9 items-center gap-2 rounded-md border border-border bg-background px-3 text-sm font-medium hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <Star className="h-4 w-4" aria-hidden="true" />
+          Dát hvězdičku na GitHubu
+        </a>
       </div>
     </footer>
   );

@@ -43,10 +43,10 @@ describe("app served under the GitHub Pages base path", () => {
     expect(screen.getByRole("note")).toHaveTextContent("Při ostré bolesti nebo brnění cvičení přerušte.");
   });
 
-  it("links to the source code and the author's site, and explains the home screen", () => {
+  it("shows a GitHub star link and includes the author and Home Screen help", () => {
     open("");
     expect(screen.getByRole("link", { name: "romanzdk.com", hidden: true })).toHaveAttribute("href", "https://romanzdk.com");
-    expect(screen.getByRole("link", { name: "Zdrojový kód na GitHubu", hidden: true })).toHaveAttribute("href", "https://github.com/romanzdk/zada");
+    expect(screen.getByRole("link", { name: "Dát hvězdičku na GitHubu" })).toHaveAttribute("href", "https://github.com/romanzdk/zada");
     expect(screen.getByText(/Přidat na plochu/)).toBeInTheDocument();
   });
 
