@@ -15,7 +15,7 @@ const subscribeToMotionPreference = (onChange: () => void) => {
 const useReducedMotion = () =>
   useSyncExternalStore(subscribeToMotionPreference, () => window.matchMedia?.(REDUCED_MOTION).matches ?? false);
 
-const useInView = (ref: RefObject<Element>) => {
+const useInView = (ref: RefObject<Element | null>) => {
   const [inView, setInView] = useState(typeof IntersectionObserver === 'undefined');
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined' || !ref.current) return;
